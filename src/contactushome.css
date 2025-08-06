@@ -1,0 +1,118 @@
+.contactushome {
+    padding: 50px 20px;
+    /* background-color: #f5efe4; */
+  }
+  
+
+  .form-group .dropdown-menu {
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000; /* Ensures it's above other elements */
+  }
+  
+  .btn-outline-dark {
+    text-align: left;
+  }
+  
+  .dropdown-menu.show {
+    display: block;
+    background: #F3E4CE;
+}
+  
+  .contact-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #726c52;
+    margin-bottom: 20px;
+  }
+  
+  .contact-form .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .contact-form .form-control {
+    border: none;
+    border-bottom: 1px solid #b6a995;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 10px;
+    font-size: 16px;
+  }
+  
+  .contact-form .form-control:focus {
+    box-shadow: none;
+    border-bottom: 2px solid #726c52;
+  }
+  
+  .contact-button {
+    width: 100%;
+    padding: 10px;
+    font-weight: bold;
+    border: 2px solid #726c52;
+    background: transparent;
+    color: #726c52;
+    transition: 0.3s ease;
+  }
+  
+  .contact-button:hover {
+    background: #726c52;
+    color: white;
+  }
+  
+
+  .thank-you-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #AE9D81;
+    color: white;
+    padding: 2rem 3rem;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 1000;
+    animation: slideIn 0.5s ease-out, fadeOut 0.5s ease-out 2.5s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .check-icon {
+    font-size: 1rem;
+    /* margin-bottom: 1rem; */
+    padding-right: 3px;
+    animation: scaleUp 0.5s ease-out;
+    color: #4E321A;
+}
+  @keyframes slideIn {
+    from {
+      transform: translate(-50%, -40%);
+      opacity: 0;
+    }
+    to {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  
+  @keyframes scaleUp {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  

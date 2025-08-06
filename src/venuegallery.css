@@ -1,0 +1,187 @@
+.venuegallery {
+  padding: 50px 0;
+  text-align: center;
+}
+
+.venuegallery-heading {
+  font-size: 40px;
+  font-weight: 700;
+  color: rgb(161, 156, 126);
+  margin-bottom: 20px;
+}
+
+/*  */
+
+/* Lazy Loading Styles */
+.lazy-placeholder {
+  background: #F3EBE0;
+  border-radius: 8px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #F3EBE0;
+  border-top: 4px solid #4E321A;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Optimize Image Loading */
+.venuegallery-img {
+  transition: opacity 0.3s ease;
+}
+
+.venuegallery-img[data-loaded="false"] {
+  opacity: 0;
+}
+
+.venuegallery-img[data-loaded="true"] {
+  opacity: 1;
+}
+
+
+/*  */
+
+/* Masonry Grid */
+.masonry-grid {
+  display: flex;
+  margin-left: -10px; /* Offset for gutter */
+  width: auto;
+}
+
+.masonry-grid_column {
+  padding-left: 10px; /* Gutter spacing */
+  background-clip: padding-box;
+}
+
+/* Masonry Images */
+.masonry-grid img {
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+  margin-bottom: 10px; /* Space between images */
+}
+
+.masonry-grid img:hover {
+  transform: scale(1.02);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  height: 100%; /* Remove padding-bottom */
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Video ko container ke hisab se fit karega */
+}
+/* Venue Card */
+.venue-card {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.3s ease-in-out;
+}
+
+.venue-card:hover {
+  transform: scale(1.05);
+}
+
+.venue-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover; /* Ensures the image covers the area without stretching */
+  border-radius: 10px;
+  transition: opacity 0.3s ease-in-out;
+  display: block;
+}
+
+/* Ensure image inside a flex or grid doesn't shrink unexpectedly */
+.venue-img img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.venue-card:hover .venue-img {
+  opacity: 0.8;
+}
+
+.venue-name {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+
+.filter-buttons {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.filter-btn {
+  background: #f5f5f5;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+  background: #4E321A;
+  color: white;
+}
+
+.filter-btn:hover {
+  background: #ddd;
+}
+/* Responsive */
+@media (max-width: 1024px) {
+  .venuegallery-heading {
+    font-size: 40px;
+    margin-top: 28px;
+}
+}
+
+@media (max-width: 768px) {
+  .venuegallery {
+    padding: 0;
+    text-align: center;
+  }
+  
+  .video-wrapper video {
+    /* position: absolute; */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .venuegallery-heading {
+    font-size: 26px;
+  }
+
+  .venuegallery-img {
+    border-radius: 8px;
+  }
+}

@@ -1,43 +1,58 @@
-import logo from './logo.svg';
-import './App.css';
-import MainHeader from './components/common/header';
-import HeroBanner from './components/home/mainbanner';
-import LeftImgContent from './components/home/clubnautica';
-import ImageHovVideo from './components/home/Imghovvideo';
-import AboutUsSec from './components/home/aboutussec';
+import React from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import Home from "../src/pages/home";
+import About from "../src/pages/About";
+import Weddingvenue from "../src/pages/weddingvenue";
+import Ourteam from "./pages/Ourteam";
+import Contactus from "./pages/Contactus";
+import Catering from "./pages/Catering";
+import Clubnautico from "./pages/venues/ClubNautico";
+import Fincaart from "./pages/venues/Fincaart";
+import Fincasaplana from "./pages/venues/Fincasaplana";
+import Fincaencanto from "./pages/venues/Fincaencanto";
+import LaVistamarina from "./pages/venues/LaVistamarina";
+import Privatechef from "./pages/privatechef"
+import Corporateevents from "./pages/Corporateevents"
+import Privateevents from "./pages/Privateevents"
+import PrivacyPolicy from "./pages/Privacypolicy";
+import TermsAndConditions from "./pages/Termsandconditions";
+import Gallery from "./pages/Gallery";
+import NewGallery from "./pages/NewGallery";
 
 
+import "bootstrap/dist/css/bootstrap.min.css";
+import WhatsAppButton from "./components/common/Whatsapp";
 
-function App() {
-  return (
-
-
-
-    <>
-    <MainHeader />
-    <HeroBanner />
-    <div className="container d-flex justify-content-center align-items-center text-center py-5">
-      <div className="col-md-8 col-lg-6">
-        <h2 className="" style={{ fontSize: "36px", fontWeight: "bold", color: "#A19C7E", marginBottom: "10px" }}>
-          Your Wedding Venues
-        </h2>
-        <p style={{ fontSize: "16px", color: "#333", lineHeight: "1.6" }}>
-          If you are looking for a unique place to celebrate one of the most special days of your life, 
-          this estate will captivate you. An exceptional setting with exquisite decoration will be the 
-          perfect place for an intimate and beautiful celebration.
-        </p>
-      </div>
-    </div>
-    <LeftImgContent/>
-    <ImageHovVideo/>
-    <AboutUsSec/>
-
-
-
-  </>
- 
-
-  );
-}
+const App = () => {
+    return (
+        <> 
+        <Router> {/* Fix: BrowserRouter use karo */}
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about-us" element={<About />} />
+                <Route path="/wedding-venues" element={<Weddingvenue />} />
+                <Route path="/our-team" element={<Ourteam />} />
+                <Route path="/contact-us" element={<Contactus />} />
+                <Route path="/wedding-catering" element={<Catering />} />
+                <Route path="/private-chef" element={<Privatechef />} />
+                <Route path="/corporate-events" element={<Corporateevents />} />
+                <Route path="/private-events" element={<Privateevents />} />
+                <Route path="/club-nautico" element={<Clubnautico />} />
+                <Route path="/finca-art" element={<Fincaart />} />
+                <Route path="/new-gallery" element={<Gallery />} />
+                <Route path="/gallery" element={<NewGallery />} />
+                <Route path="/fincasa-plana" element={<Fincasaplana />} />
+                <Route path="/finca-encanto" element={<Fincaencanto />} />
+                <Route path="/la-vista-marina" element={<LaVistamarina />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/terms-condition" element={<TermsAndConditions />} />
+               
+            </Routes>
+        </Router>
+        <WhatsAppButton/>
+        </>
+        
+    );
+};
 
 export default App;
